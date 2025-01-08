@@ -1,3 +1,51 @@
+Equipos:
+* Equipo 1: José Antonio Media García y Alex García Lanero
+* Equipo 2: Antonio Cabrero García y Luis Alfonso de Alarcón Roldán
+* Equipo 3: Manuel Otero Barbasán y Claudia Teresa Heredia Ceballos
+* Equipo 4: Javier Fernández Castillo y Marta Pineda Gisbert
+* Equipo 5: Ismael Mesa Zyout y Juan Quirós Portillo
+## Descripción de la aplicación
+Horizon Clouds es un ecosistema social diseñado para optimizar la experiencia de planificación, interacción y descubrimiento de viajes. Con un enfoque modular y basado en microservicios, permite a los usuarios gestionar sus perfiles, compartir itinerarios personalizados, conectarse con amigos y explorar publicaciones y recomendaciones en tiempo real.
+
+Los principales componentes de la aplicación incluyen:
+
+*Equipo 1. Gestión de Usuarios*
+Facilita la creación, autenticación y edición de perfiles, así como la conexión entre usuarios a través de sistemas de amistad, seguidores y notificaciones.
+
+*Equipo 2. Creación y Personalización de Publicaciones*
+Un espacio donde los usuarios comparten experiencias, fotografías y opiniones sobre destinos y viajes, con funcionalidades interactivas como comentarios, reacciones y reseñas.
+
+*Equipo 3. Creación y Personalización de Itinerarios*
+Herramientas para diseñar itinerarios detallados, consultar climatología en tiempo real y fomentar la interacción social mediante comentarios y reseñas.
+
+*Equipo 4. Feeds y chat entre usuarios*
+Un sistema dinámico de recomendaciones que muestra contenido relevante como publicaciones e itinerarios, utilizando algoritmos basados en preferencias. Además permite la interacción entre usuarios a través de un chat privado.
+
+*Equipo 5. Análisis de Interacciones, Reportes y Notificaciones*
+Proporciona estadísticas sobre los usuario. Permite realizar reportes sobre a otros usuarios y tener una bandeja de notificaciones.
+
+## Descomposición en microservicios
+
+| *Nombre del Microservicio* | *Puerto* | *Descripción*                           | *Pareja Asociada*          |
+|------------------------------|------------|-------------------------------------------|------------------------------|
+| API Gateway                  | 6900       | Punto de entrada a los microservicios.    | -                            |
+| Frontend                     | 6902       | Interfaz de usuario del sistema.          | -                            |
+| Logger                       | 6901       | Registro centralizado de eventos.         | -                            |
+| Feeds                        | 6101       | Gestión de contenido y actualizaciones.   | Javier y Marta               |
+| Chats                        | 6103       | Sistema de mensajería en tiempo real.     | Javier y Marta               |
+| Users [link](https://github.com/HorizonClouds/users)                 | 6201       | Gestión de usuarios y autenticación.      | José y Alex                  |
+| Analytics-Reports            | 6301       | Generación de reportes y análisis.        | Ismael y Juan                |
+| Notifications                | 6303       | Envío de notificaciones.                  | Ismael y Juan                |
+| Itineraries                  | 6401       | Gestión de itinerarios de viaje.          | Claudia y Manuel             |
+| Meteo                        | 6403       | Servicio de información meteorológica.    | Claudia y Manuel             |
+| Publications                 | 6501       | Gestión de publicaciones.                 | Luis y Antonio               |
+
+## Diagrama de arquitectura de la infraestructura
+![INFRAS drawio](https://github.com/user-attachments/assets/8e051b79-3397-44a2-9c66-e87f5c73fa5e)
+
+## Customer Agreement
+En este enlace se puede encontrar en CA de la aplicación: [link](https://github.com/HorizonClouds/horizon-infrastructure/wiki/Customer-Agreement-Horizon)
+
 ## Microservicio de Usuarios
 
 El microservicio de usuarios es un componente esencial del sistema Horizon, diseñado para gestionar las operaciones relacionadas con los usuarios. Proporciona funcionalidades clave como autenticación, recuperación de contraseñas, gestión de perfiles, solicitudes de amistad, seguimiento entre usuarios y registro de inicios de sesión.
@@ -219,7 +267,19 @@ Este módulo permite a los usuarios gestionar relaciones de seguimiento dentro d
   - **Propósito:** Brindar a los usuarios control total sobre sus relaciones de seguimiento, permitiendo gestionar sus intereses dinámicamente.
 
 ---
+## Descripción de los microservicios comunes y comunicación entre microservicios
 
+El microservicio Usuario interactúa con varios microservicios internos a la infraestructura que garantizan la modularidad y la escalabilidad. Estos servicios permiten ampliar sus funcionalidades y facilitar su integración en un ecosistema más amplio. Los servicios principales son:
+
+### 1. API Gateway:
+- Sirve como un único punto de acceso a todos los microservicios de la infraestructura.
+
+### 2. Logger:
+- Sistema de comunicación asíncrono con cola de mensajes utilizando Kafka.
+- Sirve como punto común de logs de todos los microservicios.
+
+### 3. Front-end:
+- Interfaz de usuario en React con Vite para consumir las APIs de los microservicios.
 
 ## Justificación de Requisitos
 
@@ -359,3 +419,57 @@ JWT ofrece un método seguro para autenticar usuarios en aplicaciones distribuid
 Un sistema de Rate Limiting avanzado y validación de servicios autorizados asegura que el microservicio maneje solicitudes de manera eficiente y segura.
 
 Evidencias: rateLimiter.js: Define límites de solicitudes y lanza errores en caso de abuso. allowedServices.js: Asegura que solo servicios autorizados interactúen con el microservicio, validando solicitudes entrantes.
+
+### Aplicación Básica
+
+| *Criterio*                               | *Cumplido* | *Evidencia*                 |
+|--------------------------------------------|--------------|--------------------------------|
+| Integración completa entre microservicios  | ✅            | [USERS](https://github.com/HorizonClouds/users/blob/main/src/services/friendRequestService.js)                           |
+
+### Aplicación Avanzada
+
+| *Criterio*                                               | *Cumplido* | *Evidencia*                              |
+|------------------------------------------------------------|--------------|--------------------------------------------|
+| Frontend común que integre los frontends de microservicios | ✅            | [Frontend](https://github.com/HorizonClouds/horizon-frontend/tree/main)                                                                            |
+| Uso de un API Gateway avanzado                             | ✅            | [API Gateway](https://github.com/HorizonClouds/api-gateway)                                |
+| Sistema de comunicación asíncrona                          | ✅            | [Logger](https://github.com/HorizonClouds/logger)                                 |
+| Mecanismo de deshacer transacciones distribuidas           |   [ ]          |          |
+
+### Hasta 5 puntos
+
+| *Criterio*                       | *Cumplido* | *Evidencia*                   |
+|------------------------------------|--------------|----------------------------------|
+| Microservicio básico               | ✅            | [Cumplido](https://github.com/HorizonClouds/users/wiki/Microservicio-Usuarios-(Jose-Medina,-Alex-García))           |
+| CA de la aplicación                | ✅            | [CA](https://github.com/HorizonClouds/horizon-infrastructure/wiki/Customer-Agreement-Horizon)              |
+| Documentación del equipo | ✅            | [Wiki](https://github.com/HorizonClouds/users/wiki/Microservicio-Usuarios-(Jose-Medina,-Alex-García))                            |
+| Clockify |    ✅          |  [ENLACE](https://app.clockify.me/shared/677dfb67060a2a4e14186ff2)  |
+| Vídeo del microservicio o app funcionando |   ✅           |    [Vídeo](https://youtu.be/VWsYiQpAhk0)                              |
+| Presentación                       | ✅            | [Presentación](https://www.canva.com/design/DAGbikq7J2k/sG3Sp1NZHK1IK3zs97TgWg/view?utm_content=DAGbikq7J2k&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h6306a098e4)                    |
+
+
+### Hasta 7 puntos
+
+| *Criterio*              | *Cumplido* | *Evidencia*           |
+|---------------------------|--------------|-------------------------|
+| Aplicación básica         | ✅            | Mostrado previamente    |
+| 3 Microservicios avanzados | ✅            | Mostrado previamente    |
+
+### Hasta 9 puntos
+
+| *Criterio*                                   | *Cumplido* | *Evidencia*           |
+|-----------------------------------------------|--------------|-------------------------|
+| 20 pruebas implementadas (escenarios positivos y negativos) | ✅            | [USERS](https://github.com/HorizonClouds/users/tree/main/src/test)                 |
+| API-REST con OpenAPI                          | ✅            | [USERS](https://github.com/HorizonClouds/users/blob/main/src/api/oas.yaml)                   |
+| 5 Microservicios avanzados                    | ✅            | Mostrado previamente    |
+| 3 Aplicaciones avanzadas                      | ✅            | Mostrado previamente    |
+
+### Hasta 10 puntos
+
+| *Criterio*               | *Cumplido* | *Evidencia*           |
+|----------------------------|--------------|-------------------------|
+| 6 Microservicios avanzados | ✅            | Mostrado previamente    |
+| 4 Aplicaciones avanzadas   | ✅            | Mostrado previamente    |
+
+Nota: Cuando un usuario realiza una petición al microservicio es necesario un token. Dicho token se consigue al hacer un login en el microservicio de usuarios. El token encripta la información sobre el rol del usuario, el plan de precio y los addons que tiene. Cuando la petición llega al microservicio el token se desencripta y se comprueba a través de un middleware si el usuario puede acceder a la funcionalidad. 
+
+## Capturas del Front-end
